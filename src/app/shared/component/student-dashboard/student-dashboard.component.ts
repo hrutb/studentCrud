@@ -78,7 +78,6 @@ export class StudentDashboardComponent implements OnInit {
       this.email.nativeElement.value = student.email ;
       this.contact.nativeElement.value = student.contact ;
 
-
   }
 
 
@@ -106,6 +105,11 @@ export class StudentDashboardComponent implements OnInit {
       this._snackbar.open("Student is udpateed successfully..",'close', {
                 duration:3000
       })
+
+
+
+     this.IsInEditMode= false;
   }
+
 
 }
