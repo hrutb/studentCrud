@@ -15,9 +15,18 @@ export class StudentDashboardComponent implements OnInit {
       editStudent!:Istudent;
 
 
+//TrackBy : It will not recreate UI 
+
+
+
+
+trackStudent(index:number, std:Istudent){
+         return std.id;
+}
+
  studentArr:Istudent[] = [
   { id: 1, fname: "Aarav", lname: "Sharma", email: "aarav.sharma@example.com", contact: +91-9876543210 },
-  { id: 2,  fname:   "Priya", lname: "Mehta", email: "priya.mehta@example.com", contact: +91-9123456780 },
+  { id: 2,  fname: "Priya", lname: "Mehta", email: "priya.mehta@example.com", contact: +91-9123456780 },
   { id: 3, fname: "Rohan", lname: "Patel", email: "rohan.patel@example.com", contact: +91-9988776655 },
   { id: 4, fname: "Sneha", lname: "Iyer", email: "sneha.iyer@example.com", contact: +91-9090909090 },
   { id: 5, fname: "Karan", lname: "Singh", email: "karan.singh@example.com", contact: +91-9191919191 }

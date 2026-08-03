@@ -1,0 +1,76 @@
+<p class="mt-5">
+  <mat-toolbar class="bg-secondary text-light">
+    <span>My TodoApp</span>
+  </mat-toolbar>
+</p>
+
+
+<div class="container-fluid mt-5">
+   <div class="row">
+     <div class="col-md-4 mb-5">
+       <div class="card">
+
+        <div class="card-header bg-secondary text-center">
+             <h1 *ngIf="!IsInEditMode" class="text-light">Add Todo</h1>
+             <h1 *ngIf="IsInEditMode" class="text-light">Update Todo</h1>
+
+         </div>
+
+          <div class="card-body">
+
+             <div class="form-group">
+                <label for="todoItem">Todo Item*</label>
+                 <input type="text"  class="form-control" #todoItem>
+             </div>
+             <div class="form-group">
+                <label for="todoItem">Todo Content*</label>
+                 <input type="text" class="form-control" #todoContent>
+             </div>
+
+
+          </div>
+
+           <div class="card-footer">
+              <button mat-stroked-button color="primary" (click)="onAddTodo()"  *ngIf="!IsInEditMode" class="btn btn-block">Add Student</button>
+              <button mat-stroked-button color="primary" *ngIf="IsInEditMode" class="btn btn-block" (click)="onUpdate()">Update Student</button>
+
+           </div>
+       </div>
+     </div>
+
+
+
+     <div class="col-md-8">
+       <div class="table-responsive">
+         <table class="table table-bordered" *ngIf="todoArr.length>0;else noTodos">
+           <thead class="text-center bg-secondary text-light" >
+                <tr>
+                   <th>Sr.No</th>
+                   <th>Item</th>
+                   <th>Content</th>
+                   <th>Edit</th>
+                   <th>Remove</th>
+
+                </tr>
+           </thead>
+
+
+            <tbody>
+                <tr *ngFor="let todo of todoArr; index as i; trackBy:trackTodo">
+                  <td>{{i+1}}</td>
+                  <td>{{todo.item}}</td>
+                  <td>{{todo.content}}</td>
+                  <td><button mat-stroked-button color="primary" (click)="onEdit(todo)"><mat-icon>edit</mat-icon></button></td>
+                  <td><button mat-stroked-button color="accent" (click)="onRemove(todo.id)"><mat-icon>delete</mat-icon></button></td>
+                </tr>
+            </tbody>
+         </table>
+
+          <ng-template #noTodos>
+                 <p class="alert alert-info">No todo is available</p>
+          </ng-template>
+
+       </div>
+     </div>
+   </div>
+</div>

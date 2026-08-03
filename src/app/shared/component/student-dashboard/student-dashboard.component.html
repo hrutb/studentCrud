@@ -1,19 +1,11 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
   <div class="container">
    <div class="row">
     <div class="col-md-6 offset-md-2 mt-5">
       <div class="card">
                <div class="card-header bg-warning text-light">
                  <h1 class="" *ngIf="!IsInEditMode">Add Student</h1>
-                 <h1 class="" *ngIf="IsInEditMode">Update Student</h1>
+
 
                </div>
         <div class="card-body">
@@ -51,7 +43,7 @@
 
           <div class="col-md-10  mt-5">
               <div class="table-responsive">
-                  <table class="table table-bordered">
+                  <table class="table table-bordered" *ngIf="studentArr.length>0;else noStudent">
                      <thead class="table-bordered bg-warning  text-light ">
                           <tr>
                              <th>Sr.No</th>
@@ -64,26 +56,24 @@
                      </thead>
 
                        <tbody>
-                            <tr *ngFor="let student  of studentArr; index as i ">
+                            <tr *ngFor="let student  of studentArr; trackBy:trackStudent; index as i ">
                               <td>{{i+1}}</td>
                               <td>{{student.fname}} {{student.lname}}</td>
                               <td>{{student.email}}</td>
                               <td>{{student.contact}}</td>
                               <td><button mat-raised-button color="primary"(click)="onEdit(student)"  class="btn btn-block"><mat-icon>edit</mat-icon></button></td>
-                              <td><button mat-raised-button color="warn" (click)="onRemove(student.id)" class="btn btn-block"><mat-icon>delete</mat-icon></button></td>
+                              <td><button mat-raised-button color="warn" (click)="onRemove(student.id)"  class="btn btn-block"><mat-icon>delete</mat-icon></button></td>
                            </tr>
                        </tbody>
                   </table>
-              </div>
+                     <ng-template #noStudent>
+                       <p class="alert alert-info">No Student is available</p>
+                     </ng-template>
+                </div>
           </div>
         </div>
 
   </div>
-
-
-
-</body>
-</html>
 
 
 
