@@ -10,6 +10,8 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { TodoDashboardComponent } from './shared/component/todo-dashboard/todo-dashboard.component';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { StudentDashboard2Component } from './shared/component/student-dashboard2/student-dashboard2.component';
+import { FilternamePipePipe } from './shared/pipe/filtername-pipe.pipe';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -18,7 +20,8 @@ import { StudentDashboard2Component } from './shared/component/student-dashboard
     AppComponent,
     StudentDashboardComponent,
     TodoDashboardComponent,
-    StudentDashboard2Component
+    StudentDashboard2Component,
+    FilternamePipePipe
   ],
   imports: [
     BrowserModule,
@@ -26,7 +29,8 @@ import { StudentDashboard2Component } from './shared/component/student-dashboard
     MatButtonModule ,
     MatIconModule,
     MatSnackBarModule,
-    MatToolbarModule
+    MatToolbarModule ,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

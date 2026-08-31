@@ -22,7 +22,7 @@ export class StudentDashboard2Component implements OnInit {
     @ViewChild('email')  email !:ElementRef;
     @ViewChild('contact') contact !:ElementRef;
 
-
+    searchName!:string;
 
    trackStudent(index:number, student:Istudents){
            return student.id;
